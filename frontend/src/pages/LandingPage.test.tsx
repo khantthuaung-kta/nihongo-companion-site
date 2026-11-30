@@ -21,5 +21,20 @@ describe("LandingPage",()=>{
       fetchMock.mockRestore();
     }
   });
+  it("clears stale Kana Quiz feedback when the answer is edited", () => {
+    render(<LandingPage />);
+    fireEvent.click(screen.getByRole("button", { name: /学習/ }));
+    const answer = screen.getByLabelText("Romaji ဖတ်ပုံ");
+    const check = screen.getByRole("button", { name: "အဖြေစစ်မယ်" });
+
+    fireEvent.change(answer, { target: { value: "i" } });
+    fireEvent.click(check);
+    expect(screen.getByText("အဖြေမှန်က a ပါ။")).toBeInTheDocument();
+
+    fireEvent.change(answer, { target: { value: "a" } });
+    expect(screen.queryByText("အဖြေမှန်က a ပါ။")).not.toBeInTheDocument();
+    fireEvent.click(check);
+    expect(screen.getByText("မှန်ပါတယ်။")).toBeInTheDocument();
+  });
   it("switches the interface language",()=>{render(<LandingPage/>);fireEvent.change(screen.getByRole("combobox",{name:"Language"}),{target:{value:"en"}});expect(screen.getByRole("heading",{name:"Japanese dictionary & Burmese translation"})).toBeInTheDocument();});
 });

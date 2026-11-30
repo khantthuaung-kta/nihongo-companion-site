@@ -60,7 +60,10 @@ export default function StudyTools() {
         }}>
           <p className="quiz-symbol" lang="ja">{symbols[question]}</p>
           <label htmlFor="kana-answer">Romaji ဖတ်ပုံ</label>
-          <input id="kana-answer" value={answer} onChange={event => setAnswer(event.target.value)} />
+          <input id="kana-answer" value={answer} onChange={event => {
+            setAnswer(event.target.value);
+            setFeedback("");
+          }} />
           <button className="saved-filter" disabled={!answer.trim()}>အဖြေစစ်မယ်</button>
           <p role="status">{feedback}</p>
         </form>
