@@ -42,6 +42,6 @@ The site uses relative asset paths, so it also works on other free static hosts 
 
 ## Architecture
 
-The app runs on GitHub Pages without its own backend, database, Docker image, or API keys. Saved flashcards are stored in browser local storage.
+The app runs on GitHub Pages without its own backend, database, Docker image, or API keys. Saved flashcards are stored in this browser's local storage, not in your account. They do not sync to a different device, browser, or site address, and clearing this site's data removes them. If the browser blocks local storage or a write fails, changes may appear in the current session but disappear when you reload. To check whether a card was saved, reload and look for it in the Dictionary page's “Review saved words” section.
 
 Live dictionary lookups send the submitted query to Jotoba. MyMemory receives text submitted through the separate translator. These services require internet access. MyMemory applies anonymous usage limits and a 500-byte request limit.
